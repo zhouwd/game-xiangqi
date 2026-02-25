@@ -1,0 +1,91 @@
+.board-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.turn-indicator {
+  font-size: 20px;
+  margin-bottom: 16px;
+  padding: 8px 24px;
+  background: #f5f5dc;
+  border-radius: 8px;
+  border: 2px solid #8b4513;
+}
+
+.turn-indicator .red {
+  color: #c41e3a;
+  font-weight: bold;
+}
+
+.turn-indicator .black {
+  color: #1a1a1a;
+  font-weight: bold;
+}
+
+.chess-board {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #f5deb3;
+  padding: 20px;
+  border: 4px solid #8b4513;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  
+  /* 棋盘网格线 */
+  background-image: 
+    linear-gradient(#8b4513 1px, transparent 1px),
+    linear-gradient(90deg, #8b4513 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: 25px 25px;
+}
+
+.board-row {
+  display: flex;
+}
+
+.board-cell {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.board-cell.valid-move::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(76, 175, 80, 0.2);
+  border-radius: 4px;
+}
+
+.move-hint {
+  width: 16px;
+  height: 16px;
+  background: rgba(76, 175, 80, 0.6);
+  border-radius: 50%;
+}
+
+.river {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  height: 50px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  font-size: 28px;
+  font-weight: bold;
+  color: #8b4513;
+  font-family: 'KaiTi', 'STKaiti', serif;
+  letter-spacing: 20px;
+  pointer-events: none;
+}

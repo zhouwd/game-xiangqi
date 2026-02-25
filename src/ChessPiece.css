@@ -1,0 +1,33 @@
+.chess-piece {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+  border: 2px solid #8b4513;
+  background: linear-gradient(145deg, #f5deb3, #deb887);
+  box-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.chess-piece:hover {
+  transform: scale(1.05);
+}
+
+.chess-piece.red {
+  color: #c41e3a;
+}
+
+.chess-piece.black {
+  color: #1a1a1a;
+}
+
+.chess-piece.selected {
+  box-shadow: 0 0 12px 4px #ffd700;
+  transform: scale(1.1);
+}
