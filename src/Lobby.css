@@ -1,0 +1,147 @@
+.lobby {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lobby h1 {
+  color: #ffd700;
+  font-size: 42px;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 8px rgba(255, 215, 0, 0.3);
+  font-family: 'KaiTi', 'STKaiti', serif;
+}
+
+.lobby-hint {
+  color: #aaa;
+  font-size: 16px;
+  margin-bottom: 40px;
+}
+
+.tables-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.table-card {
+  background: linear-gradient(145deg, #2a2a4a, #1e1e3a);
+  border-radius: 16px;
+  padding: 20px;
+  border: 2px solid #3a3a5a;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.table-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(255, 215, 0, 0.15);
+}
+
+.table-name {
+  color: #ffd700;
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 16px;
+  font-weight: bold;
+}
+
+.table-board {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.table-surface {
+  width: 120px;
+  height: 80px;
+  background: linear-gradient(145deg, #8b4513, #654321);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #a0522d;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.table-icon {
+  font-size: 36px;
+  opacity: 0.6;
+}
+
+.seats {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.seat {
+  width: 100px;
+  padding: 12px;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.seat.empty {
+  background: linear-gradient(145deg, #2d5a2d, #1e3d1e);
+  border: 2px dashed #4a8a4a;
+}
+
+.seat.empty:hover {
+  background: linear-gradient(145deg, #3d7a3d, #2e5d2e);
+  border-color: #6aba6a;
+  transform: scale(1.05);
+}
+
+.seat.occupied {
+  background: linear-gradient(145deg, #5a3d3d, #3d1e1e);
+  border: 2px solid #8a4a4a;
+}
+
+.seat.occupied:hover {
+  background: linear-gradient(145deg, #6a4d4d, #4d2e2e);
+}
+
+.empty-seat {
+  color: #6aba6a;
+  font-size: 14px;
+  padding: 8px 0;
+}
+
+.player-avatar {
+  font-size: 28px;
+  margin-bottom: 4px;
+}
+
+.player-name {
+  color: #ddd;
+  font-size: 14px;
+}
+
+.table-status {
+  text-align: center;
+  margin-top: 16px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  display: inline-block;
+  width: 100%;
+}
+
+.table-card:has(.seat.occupied + .seat.occupied) .table-status {
+  background: #c41e3a;
+  color: white;
+}
+
+.table-card:has(.seat.empty) .table-status {
+  background: #4a8a4a;
+  color: white;
+}
